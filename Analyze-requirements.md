@@ -89,7 +89,7 @@ For this phase, Only `Pay slip` will be available.
 <summary>Expand</summary>
 <hr>
 
-Search product workflow
+- Search product workflow
 
 <details>
 <summary>Image (burning eyes) 🤩</summary>
@@ -121,6 +121,54 @@ sequenceDiagram
     S-->>C: Send status 404 NOT_FOUND exception
     end
     S->>-C: Product details
+```
+</details>
+<hr>
+
+- Add product to cart/basket workflow (TODO)
+<details>
+<summary>Image (burning eyes) 🤩</summary>
+
+
+
+</details>
+
+<details>
+<summary>Mermaid code</summary>
+
+```mermaid
+```
+</details>
+<hr>
+
+- View cart/basket workflow (TODO)
+<details>
+<summary>Image (burning eyes) 🤩</summary>
+
+
+
+</details>
+
+<details>
+<summary>Mermaid code</summary>
+
+```mermaid
+```
+</details>
+<hr>
+
+- Checkout workflow (TODO)
+<details>
+<summary>Image (burning eyes) 🤩</summary>
+
+
+
+</details>
+
+<details>
+<summary>Mermaid code</summary>
+
+```mermaid
 ```
 </details>
 <hr>
