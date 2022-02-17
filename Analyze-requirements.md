@@ -2,6 +2,10 @@
 
 From `requirement.pdf`
 
+<details>
+<summary>Expand</summary>
+<hr>
+
 1. Users can search products by name
 2. Users can view product's details
 3. Users can add products to the cart/basket
@@ -11,9 +15,15 @@ From `requirement.pdf`
 7. Users can select payment methods
 8. Users can confirm to order
 9. Users can view the order summary
+<hr>
+</details>
 
 # Question 
 (Need more information but in this assignment, I'll assume in the next section)
+
+<details>
+<summary>Expand</summary>
+<hr>
 
 > 1. Users can search products by name
 - User can filter/sort the search results? (e.g. category, price range, rating, review's counts)
@@ -24,8 +34,14 @@ From `requirement.pdf`
 - Could the user can choose a shipping method/provider?
 > 7. Users can select payment methods
 - Have you decided which payment gateway provider to use?
+<hr>
+</details>
 
 # Assume
+<details>
+<summary>Expand</summary>
+<hr>
+
 >1. Users can search products by name
 > - User can filter/sort the search results? (e.g. category, price range, rating, review's counts)
 
@@ -50,3 +66,5 @@ No, because we don't have time to implement. 😅
 >- Have you decided which payment gateway provider to use?
 
 For this phase, Only `Pay slip` will be available.
+<hr>
+</details>
