@@ -68,3 +68,17 @@ No, because we don't have time to implement. 😅
 For this phase, Only `Pay slip` will be available.
 <hr>
 </details>
+
+# Domain
+
+<details>
+<summary>Expand</summary>
+<hr>
+
+1. Product
+2. Customer
+3. Cart
+5. Order
+6. Payment (PaySlip)
+<hr>
+</details>
