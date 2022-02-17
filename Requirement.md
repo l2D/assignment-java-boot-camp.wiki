@@ -1,0 +1,52 @@
+# Requirement
+
+From `requirement.pdf`
+
+1. Users can search products by name
+2. Users can view product's details
+3. Users can add products to the cart/basket
+4. Users can view data in cart/basket
+5. Users can checkout
+6. Users can give data/address in shipping details
+7. Users can select payment methods
+8. Users can confirm to order
+9. Users can view the order summary
+
+# Question 
+(Need more information but in this assignment, I'll assume in the next section)
+
+> 1. Users can search products by name
+- User can filter/sort the search results? (e.g. category, price range, rating, review's counts)
+- If can, what is the default filter/sort type? (From reference on `requirement.pdf` is `popularity`)
+> 6. Users can give data/address in shipping details
+- Could the invoice address same as the shipping address?
+- Could the user can ship overseas?
+- Could the user can choose a shipping method/provider?
+> 7. Users can select payment methods
+- Have you decided which payment gateway provider to use?
+
+# Assume
+>1. Users can search products by name
+> - User can filter/sort the search results? (e.g. category, price range, rating, review's counts)
+
+>- If can, what is the default filter/sort type? (From reference on `requirement.pdf` is `popularity`)
+
+ Whether can or not depends on the times. ⏲️
+
+> 6. Users can give data/address in shipping details
+>- Could the invoice address same as the shipping address?
+
+ Whether can or not depends on the times. ⏲️
+
+>- Could the user can ship overseas?
+
+No, users can ship only in Thailand
+
+>- Could the user can choose a shipping method/provider?
+
+No, because we don't have time to implement. 😅
+
+> 7. Users can select payment methods
+>- Have you decided which payment gateway provider to use?
+
+For this phase, Only `Pay slip` will be available.
