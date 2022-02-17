@@ -82,3 +82,45 @@ For this phase, Only `Pay slip` will be available.
 6. Payment (PaySlip)
 <hr>
 </details>
+
+# Workflow
+
+<details>
+<summary>Expand</summary>
+<hr>
+
+Search product workflow
+
+<details>
+<summary>Image (burning eyes) 🤩</summary>
+
+[![](https://mermaid.ink/img/pako:eNrNksFuwjAMhl_FyolpbNqBUyU4rDCNC7B10y5IYBp3jdamXeLAKsS7L13DkEDaeT2kTvx_f2wre5FWkkQkLH060imNFb4bLJca_FejYZWqGjVDDGghLhRpvkwmbTIhsyVzmRzfL9r0GBk3aAl6C1NJl_JVJ-3W-GY0uk4ib4ImzaHuJLBpQGNJt9Brf4FIWq13jeDJkWlAemewHbgO5KrVr2Gn2J_9xB3rMU_fJEfWkHVF6AgLhmkGumLIKqfl8TYPxG1lWoJlZGdhcDeA2fxl9TB_nY2BvlKqWVW6A-hE-ps8GfqFQlkGzpEhxy2FsuCDml1lpAWlz6o_n0xB3iQo_ERCNJV_jeXtcfI8OfkquYbh8Hc_lf9gLJIYVWFFX5RkSlTSP8d9K10KzqmkpYh8KCnDtiSx1AcvdbVvjyZScWVElGFhqS_QcZU0OhURG0dHUXjSQXX4BgO29Ow)](https://mermaid-js.github.io/mermaid-live-editor/edit#pako:eNrNksFuwjAMhl_FyolpbNqBUyU4rDCNC7B10y5IYBp3jdamXeLAKsS7L13DkEDaeT2kTvx_f2wre5FWkkQkLH060imNFb4bLJca_FejYZWqGjVDDGghLhRpvkwmbTIhsyVzmRzfL9r0GBk3aAl6C1NJl_JVJ-3W-GY0uk4ib4ImzaHuJLBpQGNJt9Brf4FIWq13jeDJkWlAemewHbgO5KrVr2Gn2J_9xB3rMU_fJEfWkHVF6AgLhmkGumLIKqfl8TYPxG1lWoJlZGdhcDeA2fxl9TB_nY2BvlKqWVW6A-hE-ps8GfqFQlkGzpEhxy2FsuCDml1lpAWlz6o_n0xB3iQo_ERCNJV_jeXtcfI8OfkquYbh8Hc_lf9gLJIYVWFFX5RkSlTSP8d9K10KzqmkpYh8KCnDtiSx1AcvdbVvjyZScWVElGFhqS_QcZU0OhURG0dHUXjSQXX4BgO29Ow)
+</details>
+
+<details>
+<summary>Mermaid code</summary>
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    participant DBP as Database (Product)
+    
+    C->>+S: Search product by name. (name)
+    S->>+DBP: Query data search `product_name` with `name`
+    DBP->>-S: Query result
+    alt If not found
+    S-->>C: Send status 404 NOT_FOUND exception
+    end
+    S->>-C: Product list that have `name` keywords in `product_name`
+    C->>+S: Select product. (productId)
+    S->>+DBP: Query data WHERE `product_id` == `productId`
+    DBP->>-S: Query result
+    alt If not found
+    S-->>C: Send status 404 NOT_FOUND exception
+    end
+    S->>-C: Product details
+```
+</details>
+<hr>
+</details>
