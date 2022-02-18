@@ -94,7 +94,8 @@ For this phase, Only `Pay slip` will be available.
 <details>
 <summary>Image (burning eyes) 🤩</summary>
 
-![image](https://user-images.githubusercontent.com/20911264/154579350-15c3cff3-e5ec-439c-9b38-ee4ed3535111.png)
+![image](https://user-images.githubusercontent.com/20911264/154645785-84a12598-172e-4624-86ac-e6cf17c22884.png)
+
 
 </details>
 
@@ -103,6 +104,7 @@ For this phase, Only `Pay slip` will be available.
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant C as Client
     participant S as Server
     participant DBP as Database (Product)
@@ -125,10 +127,11 @@ sequenceDiagram
 </details>
 <hr>
 
-- Add product to cart/basket workflow (TODO)
+- Add product to cart/basket workflow
 <details>
 <summary>Image (burning eyes) 🤩</summary>
 
+![image](https://user-images.githubusercontent.com/20911264/154645655-7b567f73-3c59-4aa8-a3ad-3520b7c5d567.png)
 
 
 </details>
@@ -137,14 +140,28 @@ sequenceDiagram
 <summary>Mermaid code</summary>
 
 ```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant S as Server
+    participant RDC as Database (Cart)
+
+    C->>+S: Add product to cart (`productId`)
+    S->>+RDC: Insert to user's cart with `productId`
+    RDC->>-S: Result
+    alt If failure
+    S-->>C: Send status 500 INTERNAL_SERVER_ERROR exception
+    end
+    S->>-C: Send status 200 OK
 ```
 </details>
 <hr>
 
-- View cart/basket workflow (TODO)
+- View cart/basket workflow
 <details>
 <summary>Image (burning eyes) 🤩</summary>
 
+![image](https://user-images.githubusercontent.com/20911264/154648040-84336776-fbdc-40f2-be25-8924fd0b14be.png)
 
 
 </details>
@@ -153,6 +170,27 @@ sequenceDiagram
 <summary>Mermaid code</summary>
 
 ```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant S as Server
+    participant RDC as Database (Cart)
+    participant DBP as Database (Product)
+
+    C->>+S: View cart
+    S->>+RDC: Query user's cart
+    RDC->>-S: Query result
+    alt If not found
+    S-->>C: Send status 404 NOT_FOUND exception
+    end
+    S->>+DBP: Query product detail from [`product_id`]
+    DBP->>-S: Query result
+    loop Check each product query result
+    alt If product not found
+    S-->>S: Format product detail response (Add identifier/mark key or remove)
+    end
+    end
+    S->>-C: User's cart detail
 ```
 </details>
 <hr>
