@@ -195,10 +195,11 @@ sequenceDiagram
 </details>
 <hr>
 
-- Checkout workflow (TODO)
+- Checkout workflow
 <details>
 <summary>Image (burning eyes) 🤩</summary>
 
+![image](https://user-images.githubusercontent.com/20911264/154835688-b5ed0727-1243-4c38-ae0f-4daefe670c6b.png)
 
 
 </details>
@@ -207,6 +208,52 @@ sequenceDiagram
 <summary>Mermaid code</summary>
 
 ```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant S as Server
+    participant RDC as Database (Cart)
+    participant DBP as Database (Product)
+    participant DBO as Database (Order)
+    participant DBT as Database (Payment)
+    participant DBS as Database (Shipment)
+    participant DBPM as Database (Promotion)
+
+    C->>+C: Checkout
+    alt Apply coupon
+    C->>+S: Apply coupon
+    S->>+DBPM: Query promotion detail
+    DBPM->>-S: Query result
+    S->>S: Check promotion's condition
+    alt If not valid condition
+    S-->>C: Send status 400, INVALID_REQUEST
+    end
+    S->>-C: Send status 200, OK
+    end
+    C->>-S: Create order request
+    S->>+S: Check valid payment via Payment gateway
+    alt If not valid
+    S-->>C: Send status 402, PAYMENT_REQUIRED
+    end
+    S->>+DBO: Create order
+    alt Failed to create order
+    DBO-->>S: Result
+    S-->>C: Send status 500, INTERNAL_SERVER_ERROR
+    end
+    DBO->>-S: Create order success
+    S->>+DBT: Create payment
+    DBT-->>-S: Payment result
+    par Decrease product stock
+    S->>+DBP: Decrease stock transaction
+    DBP-->>-S: Transaction result
+    and Create shipment order
+    S->>+DBS: Create shipment order
+    DBS-->>-S: Result
+    and Update promotion
+    S->>+DBPM: Update used promotion transaction
+    DBPM-->>-S: Transaction result
+    end
+    S->>-C: Send status 200, OK
 ```
 </details>
 <hr>
