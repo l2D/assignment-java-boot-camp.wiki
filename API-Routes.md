@@ -12,12 +12,6 @@
   - GET http://localhost:8080/products/:product_uid
     - Success: 200
     - Failure: 404/500
-- Decrease product stock by `product_uid`
-  - PUT http://localhost:8080/products/:product_uid
-    - Body:
-      - quantity: number
-    - Success: 200
-    - Failure: 400/500
 </details>
 
 ### Cart
