@@ -1,4 +1,4 @@
-# Scenario
+## Scenario
 
 <details>
 <summary>Expand</summary>
@@ -58,9 +58,12 @@
 
 </details>
 
-# Simple flow
+## Simple flow
 <details>
 <summary>Expand</summary>
+
+![image](https://user-images.githubusercontent.com/20911264/155893818-70fe4472-cfd8-4663-b8fc-01dd978259f6.png)
+
 
 ```mermaid
 sequenceDiagram
@@ -86,7 +89,7 @@ sequenceDiagram
 ```
 </details>
 
-# Test case for `Product`
+### Test case for `Product`
 
 <details>
 <summary>Expand</summary>
@@ -98,7 +101,7 @@ sequenceDiagram
 <hr>
 </details>
 
-# Test case for `Cart`
+### Test case for `Cart`
 
 <details>
 <summary>Expand</summary>
@@ -110,7 +113,7 @@ sequenceDiagram
 <hr>
 </details>
 
-# Test case for `Customer`
+### Test case for `Customer`
 
 <details>
 <summary>Expand</summary>
@@ -120,7 +123,7 @@ sequenceDiagram
 <hr>
 </details>
 
-# Test case for `Order`
+### Test case for `Order`
 
 <details>
 <summary>Expand</summary>
@@ -133,7 +136,7 @@ sequenceDiagram
 <hr>
 </details>
 
-# Test case for `Promotion`
+### Test case for `Promotion`
 
 <details>
 <summary>Expand</summary>
@@ -144,7 +147,7 @@ sequenceDiagram
 <hr>
 </details>
 
-# Test case for `Payment`
+### Test case for `Payment`
 
 <details>
 <summary>Expand</summary>
@@ -156,7 +159,7 @@ sequenceDiagram
 <hr>
 </details>
 
-# Test case for `Invoice`
+### Test case for `Invoice`
 
 <details>
 <summary>Expand</summary>
